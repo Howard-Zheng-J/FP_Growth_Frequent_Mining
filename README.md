@@ -1,7 +1,7 @@
 # FP_Growth_Frequent_Mining
 FP Growth Algorithm Implemented in C++ with single-fast-path optimization and preprocessors to process specific databases in the UC Irvine Machine Repository
 
----
+
 # Key Features
 Two-Pass FP Tree Creation ('FPGrowth.cpp'):
   Pass 1 (process_data): Counts every unique item's frequency in the dataset and stores it into an unordered_map. 

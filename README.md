@@ -3,21 +3,15 @@ FP Growth Algorithm Implemented in C++ with single-fast-path optimization and pr
 
 
 # Key Features
-Two-Pass FP Tree Creation ('FPGrowth.cpp'):
-  Pass 1 (process_data): Counts every unique item's frequency in the dataset and stores it into an unordered_map. 
+### Two-Pass FP Tree Creation ('FPGrowth.cpp'):
+  - **Pass 1 (`process_data`):** Counts every unique item's frequency in the dataset and stores it into an unordered_map. 
   Items with frequencies below the minimum threshold is pruned
   
-  Pass 2 (process_data_2) : Sorts the remaining items in the unordered map into a vector 
-  and creates the FP Tree and Header Table with this sorted vector and a second pass through the database. Each node in the tree has a pointer
-  to the children, parent, and also to a node with the same type of item. 
+  - **Pass 2 (`process_data_2`):** Sorts the remaining items in the unordered map into a vector and creates the FP Tree and Header Table with this sorted vector and a second pass through the database. Each node in the tree has a pointer to the children, parent, and also to a node with the same type of item. 
   
-  Frequent Item Set Mining(tree_breakdown) : Using the Header Table, it goes from the bottom of the Header Table, 
-  the entry with the least frequency and traverses upwards in the tree, mining frequent item sets by creating pattern bases that pass the minimum threshold. 
-  After getting the current pattern base, the tree is broken down into a subtree based on the current pattern base which is mined further with a recursive 
-  tree_breakdown call. For subtrees that are a single path (is_single_path = true) the tree breakdown skips recursively breaking down the tree and instead looks through all
-  2^k-1 combinations of the single path tree that pass the threshold and prints that.
+  - **Frequent Item Set Mining(`tree_breakdown`)** : Using the Header Table, it goes from the bottom of the Header Table, the entry with the least frequency and traverses upwards in the tree, mining frequent item sets by creating pattern bases that pass the minimum threshold. After getting the current pattern base, the tree is broken down into a subtree based on the current pattern base which is mined further with a recursive tree_breakdown call. For subtrees that are a single path (is_single_path = true) the tree breakdown skips recursively breaking down the tree and instead looks through all 2^k-1 combinations of the single path tree that pass the threshold and prints that.
   
-Preprocessors for Databases(Preprocessor.cpp):
+### Preprocessors for Databases(Preprocessor.cpp):
   Includes 11 dedicated preprocessors which cleans missing values and bins continuous values into discrete values labeling "Low", "Medium", and "High" Values using
   33rd and 66th percentiles. 
 

@@ -6,8 +6,8 @@
 #include <cstdlib>
 #include <malloc.h>
 #include <algorithm>
-#include "FPGrowth.hpp"
-#include "Preprocessor.hpp"
+#include "FPGrowth/FPGrowth.hpp"
+#include "Preprocessor/Preprocessor.hpp"
 
 using namespace std;
 size_t current_bytes =0;                                    //global variable representing the current # of bytes    

@@ -42,7 +42,7 @@ Preprocessors for Databases(Preprocessor.cpp):
 In main.cpp, set your input dataset, the corresponding preprocessor, and minimum threshold (e.g. instances* 0.3 for 30% support)
 
 ```bash
-g++ -O3 main.cpp FPGrowth.cpp Preprocessor.cpp -o main
+g++ -O3 main.cpp FPGrowth/FPGrowth.cpp Preprocessor/Preprocessor.cpp -o main
 ./main
 ```
 
